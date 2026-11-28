@@ -186,18 +186,26 @@ def main():
                         for s in segments]
             from boundary_repair import candidates, repair_rows
             repair_evidence = []
-            if candidates(rows):
+            if args.stage == 'asr' or candidates(rows):
                 from faster_whisper.audio import decode_audio
                 samples = decode_audio(str(audio), sampling_rate=16000)
                 def decode_window(start, end):
                     pieces, _ = engine.transcribe(samples[int(start*16000):int(end*16000)],
                         language='en', beam_size=5, temperature=0, word_timestamps=True,
                         condition_on_previous_text=False, vad_filter=False)
-                    return [{'word': w.word} for piece in pieces for w in (piece.words or [])]
+                    return [{'word': w.word, 'start': start + w.start, 'end': start + w.end,
+                             'probability': w.probability} for piece in pieces for w in (piece.words or [])]
                 rows, repair_evidence = repair_rows(rows, decode_window, seconds)
+                if args.stage == 'asr':
+                    from faster_whisper.vad import VadOptions, get_speech_timestamps
+                    from coverage_audit import audit_transcript
+                    activity = get_speech_timestamps(samples, VadOptions(
+                        min_speech_duration_ms=160, min_silence_duration_ms=350, speech_pad_ms=60))
+                    speech = [(v['start'] / 16000, v['end'] / 16000) for v in activity]
+                    rows, result['coverage_audit'] = audit_transcript(rows, speech, seconds, decode_window)
             result['boundary_repair'] = repair_evidence
             result.update(segments=rows, word_segments=[w for s in rows for w in s['words']],
-                          text=''.join(s['text'] for s in rows), compute_type='float16')
+                          text=' '.join(s['text'].strip() for s in rows), compute_type='float16')
         else:
             import nltk
             nltk.data.path = [str(ROOT / 'cache/nltk')]

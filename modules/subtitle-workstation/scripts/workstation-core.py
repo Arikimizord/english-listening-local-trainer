@@ -71,7 +71,7 @@ def mutex(p):
    if p.exists() and read(p).get('token')==token:p.unlink()
 def code_fingerprint():
  files=['config/models-stage3.lock.json','config/requirements-win-py311.lock','scripts/pipeline-worker.py','scripts/private-runtime.py','scripts/subtitle_formats.py','scripts/sentence_units.py','scripts/boundary_repair.py','scripts/quality_pipeline.py','scripts/workstation-core.py','scripts/environment.ps1','scripts/workstation-bootstrap.py','workstation.ps1','workstation.cmd']
- return digest({f:sha(ROOT/f) for f in files})
+ return digest({f:sha(ROOT/f) for f in [*files,'scripts/coverage_audit.py']})
 def models_check(full=True):
  lock=read(ROOT/'config/models-stage3.lock.json');files=[];errors=[]
  for m in lock['models']:
@@ -195,13 +195,19 @@ def export_job(p,s):
  try:normalized=regroup(normalized)
  except ValueError as e:
   normalized['sentence_policy']='unresolved';normalized['warnings'].append({'code':'sentence_regroup_requires_review','detail':str(e)})
+ from coverage_audit import exam_findings
+ coverage=read(p/'asr.json').get('coverage_audit')
+ if coverage and not (s['configuration']['reference_text'] or s['configuration']['reference_segments'] or s['patches']):
+  normalized['coverage_repairs']=coverage['repairs']
+  normalized['warnings'].extend(coverage['findings'])
+ normalized['warnings'].extend(exam_findings(normalized['segments']))
  normalized['audio_sha256']=s['audio_sha256'];folder=path_in(p/'exports'/uuid.uuid4().hex,p);folder.mkdir(parents=True)
  atomic(folder/'subtitles.json',normalized)
  for name,text in [('subtitles.srt',render_srt(normalized)),('subtitles.ass',render_ass(normalized))]:
   (folder/name).write_text(text,encoding='utf-8',newline='\n')
  files={str(x.relative_to(p)):sha(x) for x in folder.iterdir() if x.is_file()};atomic(folder/'manifest.json',{'schema_version':1,'files':files,'fingerprint':fp,'audio_sha256':s['audio_sha256'],'review_status':'pending'})
  files[str((folder/'manifest.json').relative_to(p))]=sha(folder/'manifest.json')
- s['stages']['export']={'status':'completed','fingerprint':fp,'files':files};s['outputs']={x.name:str(x) for x in folder.iterdir()};s['warnings']=list({json.dumps(w,ensure_ascii=False,sort_keys=True):w for w in s.get('warnings',[])+normalized.get('warnings',[])}.values());savejob(p,s);return s['outputs']
+ s['stages']['export']={'status':'completed','fingerprint':fp,'files':files};s['outputs']={x.name:str(x) for x in folder.iterdir()};s['warnings']=read(p/'config-snapshot.json').get('warnings',[])+normalized.get('warnings',[]);savejob(p,s);return s['outputs']
 def run_job(p,stage):
  with mutex(p/'run.lock'):
   s=loadjob(p)

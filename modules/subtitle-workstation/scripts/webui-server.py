@@ -74,7 +74,8 @@ class Workbench:
                 result.append({'id':p.parent.name,'name':pathlib.Path(s['source_audio']).name,
                                'status':status,'stage':s.get('active_stage'),
                                'duration':s.get('duration_seconds',0),'created':s.get('created_at',''),
-                               'has_output':bool(s.get('outputs')),'error':s.get('error')})
+                               'has_output':bool(s.get('outputs')),'error':s.get('error'),
+                               'quality_notes':[w for w in s.get('warnings',[]) if isinstance(w,dict) and 'message' in w]})
             except (OSError,ValueError,KeyError):continue
         return sorted(result,key=lambda j:j['created'],reverse=True)
     def snapshot(self):

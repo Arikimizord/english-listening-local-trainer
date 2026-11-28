@@ -16,7 +16,7 @@
 
 ## 检查
 
-工作台已安装后，在新的 PowerShell 进程中加载 scripts/environment.ps1，再用该模块 envs/subtitle/Scripts/python.exe -I -B -X utf8 scripts/test-stage4-unit.py。该契约测试不执行模型，但需要已安装 Python 包与本地 NLTK 资源；测试写入模块 temp 下独立目录，不依赖作者真实任务。当前 16 项通过。
+工作台已安装后，在新的 PowerShell 进程中加载 scripts/environment.ps1，再用该模块 envs/subtitle/Scripts/python.exe -I -B -X utf8 scripts/test-stage4-unit.py。该契约测试不执行模型，但需要已安装 Python 包与本地 NLTK 资源；测试写入模块 temp 下独立目录，不依赖作者真实任务。另运行 `scripts/test-coverage-audit.py` 检查缺词、缺题、答题静音和复识分歧。
 
 播放器通过 build.ps1 重新构建。提供你有权使用的长音频及 JSON/SRT 时，可运行 EXE 的 --smoke <audio> <subtitle> <report>；此检查实际播放音频，要求长于 1000 秒、字幕超过 200 句，只适用于符合这些条件的回归素材。仅报告首行 PASS 才算通过。短素材可运行 --test-srt <srt> <report> 检查解析，但不等于真实媒体播放。
 

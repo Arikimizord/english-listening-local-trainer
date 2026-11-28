@@ -31,6 +31,7 @@
     <div id="currentName" class="current-name"></div><span id="currentStatus" class="status"></span>
     <div class="steps" aria-label="处理阶段"><div class="step" id="step0">01 识别与校验</div><div class="step" id="step1">02 词级对齐</div><div class="step" id="step2">03 字幕成品</div></div>
     <p id="taskInfo"></p><p id="taskError" class="notice" hidden></p>
+    <details id="qualityNotes" hidden><summary></summary><ul></ul></details>
     <div class="task-actions"><button id="review">试听与修订</button><a id="download" class="download" href="#" target="_blank" rel="noopener" aria-disabled="true">下载课堂包</a><button id="resume" hidden>恢复生成</button><button id="cancel" class="danger" hidden>取消任务</button></div>
     <details id="logs"><summary>查看运行日志</summary><button id="refreshLog" class="quiet">刷新日志</button><pre id="logText">展开后可刷新查看。</pre></details>
    </div>
@@ -66,6 +67,15 @@ function render(){
   $('taskInfo').textContent=job?(duration(job.duration)+' · '+(status==='completed'?'成品已保存，可试听或下载带走。':'进度按真实处理阶段显示。')):'准备完成后会自动开始识别。';
   const error=(!runningOp&&job?.status!=='canceled'&&job?.error?.message)||(op?.status==='failed'&&(!op.job||op.job===selected)?op.error:'');
   $('taskError').hidden=!error;$('taskError').textContent=error||'';
+  const notes=job?.has_output ? job.quality_notes || [] : [];
+  const quality=$('qualityNotes');
+  quality.hidden=!notes.length;
+  quality.querySelector('summary').textContent='生成时有 '+notes.length+' 项需要试听核对';
+  quality.querySelector('ul').replaceChildren(...notes.map(note=>{
+    const item=document.createElement('li');
+    item.textContent=(Number.isFinite(note.start_ms)?duration(note.start_ms/1000)+' · ':'')+note.message;
+    return item;
+  }));
   $('elapsed').textContent=runningOp?'已用时 '+duration((Date.now()/1000)-op.started):'';
   $('review').disabled=!job?.has_output||requesting;
   $('download').setAttribute('aria-disabled',job?.has_output?'false':'true');$('download').href=job?.has_output?'api/download?job='+encodeURIComponent(job.id):'#';

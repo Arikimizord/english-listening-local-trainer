@@ -36,8 +36,8 @@
   },
   {
     "path": "docs/MAINTENANCE.md",
-    "bytes": 3455,
-    "sha256": "06db3d29b48523a0009c1602716e40981877438085a86a14f00377b663570360"
+    "bytes": 3530,
+    "sha256": "b93755ba17e8bc1954f82992b7795c251bf86a04cac8401c560b0dc3bfd954ea"
   },
   {
     "path": "docs/PUBLICATION-REVIEW.md",
@@ -186,8 +186,8 @@
   },
   {
     "path": "modules/subtitle-workstation/README.md",
-    "bytes": 2723,
-    "sha256": "ac088b58a96340e5eb1b57e9e70db6aa05f3bcd7b595a24e0bdd9d0a018b77e4"
+    "bytes": 3679,
+    "sha256": "bb933c24b53ad2ca00d4d2ae189a7147adf6c592bd888d8ec1eee155e27d00b9"
   },
   {
     "path": "modules/subtitle-workstation/review.cmd",
@@ -203,6 +203,11 @@
     "path": "modules/subtitle-workstation/scripts/boundary_repair.py",
     "bytes": 5379,
     "sha256": "91635a2bbce7a5e75fe7408d51a686a0eb8410c160c7968a59842341b9018171"
+  },
+  {
+    "path": "modules/subtitle-workstation/scripts/coverage_audit.py",
+    "bytes": 8993,
+    "sha256": "cf1595a9cbe6abc4c18339701b77463b2b2b99dea451ea33a90161aba70cbb19"
   },
   {
     "path": "modules/subtitle-workstation/scripts/download-model-bundle.py",
@@ -246,8 +251,8 @@
   },
   {
     "path": "modules/subtitle-workstation/scripts/pipeline-worker.py",
-    "bytes": 12057,
-    "sha256": "5d423f252051174c4cffb8e6a20be44ea9a67db08ad36248f72ba1030c3da18e"
+    "bytes": 12755,
+    "sha256": "a2bca423e1c6e983a4732ae3e7e125f2b0cc1ee2e2eaf6350456e2536070ea8f"
   },
   {
     "path": "modules/subtitle-workstation/scripts/private-runtime.py",
@@ -266,13 +271,13 @@
   },
   {
     "path": "modules/subtitle-workstation/scripts/review-server.py",
-    "bytes": 10369,
-    "sha256": "058243d13c07c99738775c48f92ba238ae22e278d81420f27c133b5c395879d5"
+    "bytes": 10771,
+    "sha256": "55eaa0f910740de2ff9ea16d705981a5f0e4bfe2dba9ef04e953a811baf01bea"
   },
   {
     "path": "modules/subtitle-workstation/scripts/review.html",
-    "bytes": 9359,
-    "sha256": "87ab0ce07e0dadff655725908e09b8cd2701117e0bd3ee9474ad07c21a7f5143"
+    "bytes": 10161,
+    "sha256": "3ce06d22f5759b894aa4689dc600336932e30ef4e8e33ae08afb27b658347170"
   },
   {
     "path": "modules/subtitle-workstation/scripts/sentence_units.py",
@@ -295,9 +300,14 @@
     "sha256": "b0a2d68db7ed7cdd90f26c7828f174848882a9b8aa3a3352c87bc3f77801ae05"
   },
   {
+    "path": "modules/subtitle-workstation/scripts/test-coverage-audit.py",
+    "bytes": 4642,
+    "sha256": "0d2faa93f24c7afc14eb9c535c32115f313d54eafbf8857d56ba5699c86bac16"
+  },
+  {
     "path": "modules/subtitle-workstation/scripts/test-stage4-unit.py",
-    "bytes": 7909,
-    "sha256": "61671f7f4c3095f7753febe605191c2320b361a53c225af3a9021de9332d35a2"
+    "bytes": 8506,
+    "sha256": "d54283c273b0b76ee1e9831a42a33d9649f68bb184bc50629d6bae714dca4f40"
   },
   {
     "path": "modules/subtitle-workstation/scripts/webui-cli.ps1",
@@ -306,13 +316,13 @@
   },
   {
     "path": "modules/subtitle-workstation/scripts/webui-server.py",
-    "bytes": 18836,
-    "sha256": "25125aae473d408566fd815a9def0cab1db0ec2451b6ab18f867dfe88853eafe"
+    "bytes": 18959,
+    "sha256": "f8feaa65d929a04621338458538989637589150a66f12f9bd1004914b5e5c9f4"
   },
   {
     "path": "modules/subtitle-workstation/scripts/webui.html",
-    "bytes": 21862,
-    "sha256": "a076b0d4fc4b6980e5a3c044098d310366857a1f3599e747794818624ef8bd2f"
+    "bytes": 22413,
+    "sha256": "6bee9f0432217e5780067bff96c908b8b26417f14a6ccb8283634b923e578f1d"
   },
   {
     "path": "modules/subtitle-workstation/scripts/workstation-bootstrap.py",
@@ -321,8 +331,8 @@
   },
   {
     "path": "modules/subtitle-workstation/scripts/workstation-core.py",
-    "bytes": 21647,
-    "sha256": "b8eca29e3c29a0edfcd1c93034d8a598060051e40bb6394e672e78085b7a1c23"
+    "bytes": 22022,
+    "sha256": "384a37b3ef8484125cca087332b9a551140c2a76c23cca2c3cb6c9c108ac6019"
   },
   {
     "path": "modules/subtitle-workstation/setup.ps1",

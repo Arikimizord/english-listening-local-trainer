@@ -103,6 +103,12 @@ def main():
     if data['document']['duration_ms']!=original['duration_ms']:raise ValueError('Duration changed')
     doc=validate(data,base)
     doc['audio_sha256']=s['audio_sha256']
+    if 'coverage_repairs' in original:
+     doc['coverage_repairs']=original['coverage_repairs']
+    doc['warnings'].extend(w for w in original.get('warnings',[]) if isinstance(w,dict)
+                           and w.get('code') in ('uncertain_boundary','uncovered_speech','text_without_speech'))
+    from coverage_audit import exam_findings
+    doc['warnings'].extend(exam_findings(doc['segments']))
     if self.path.endswith('/sentences'):
      from sentence_units import regroup
      from quality_pipeline import repair_document

@@ -40,6 +40,18 @@ class Contracts(unittest.TestCase):
  def test_valid_export_and_cache(self):
   p,s=self.fixture();out=core.export_job(p,s);self.assertIn('subtitles.srt',out);self.assertEqual(core.export_job(p,s),out)
   self.assertEqual(core.read(pathlib.Path(out['manifest.json']))['review_status'],'pending')
+ def test_coverage_reaches_export_without_duplicating_on_resume(self):
+  p,s=self.fixture()
+  raw=core.read(p/'asr.json')
+  note={'code':'uncovered_speech','start_ms':200,'end_ms':600,'message':'Check speech'}
+  raw['coverage_audit']={'findings':[note],'repairs':[]}
+  core.atomic(p/'asr.json',raw)
+  s['stages']['asr']['files']['asr.json']=core.sha(p/'asr.json')
+  self.seed_align(p,s,raw)
+  for _ in range(2):
+   out=core.export_job(p,s)
+   self.assertEqual(core.read(pathlib.Path(out['subtitles.json']))['warnings'].count(note),1)
+   self.assertEqual(core.loadjob(p)['warnings'].count(note),1)
  def test_export_rejects_audio_mutation(self):
   p,s=self.fixture();(p/s['audio_snapshot']).write_bytes(b'changed');self.fault(7,core.export_job,p,s)
  def test_export_rejects_code_change(self):
